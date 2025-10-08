@@ -12,7 +12,7 @@ class Cart {
             
             <!-- Cart items will be dynamically added here -->
         </div>
-        <div id="checkout-container" class="w-1/3 shadow shadow-gray-500 rounded p-2"></div>
+        <div id="checkout-container" class="w-1/3 shadow shadow-gray-500 rounded p-2 grid grid-cols-2 h-fit"></div>
         `;
         
         for (let item of this.cartItems){
@@ -37,52 +37,7 @@ class Cart {
         }
 
     }
-    getTotal(){
-        //display items (#) and price
-        //loop though cart
-        let total = 0;
-        let itemCount = 0;
-        for (let item of this.cartItems){
-            itemCount += parseInt(item.quantity);
-            total += (item.price * 100) * item.quantity;
-            
-            console.log(itemCount);
-            console.log(total);
-        }
-        total = Math.round(total) / 100;
-        console.log(total);
-        //have counter for amount of items that adds quantity
-        //price times quantity
-        const itemsCost = total;
-        //out of loop
-        //display Shipping & Handling
-        //set shipping cost
-        const shippingCost = 4.99;
-        //add shipping to total price
-        //Display Total before Tax
-        const totalBeforeTax = Math.round(total * 100 + shippingCost * 100)/100;
-        console.log(totalBeforeTax);
-
-        //Display Estimated tax
-        //total times tax rate and display it
-        const taxRate = 0.10;
-        const estimatedTax = Math.round(totalBeforeTax * taxRate * 100)/100;
-        console.log("estimatedTax");
-        console.log(estimatedTax);
-        total = (totalBeforeTax + estimatedTax);
-        console.log("total");
-        console.log(total);
-        //Display Order Total 
-        //total plus tax
-        // document.getElementById('checkout-container').innerHTML = `
-        // <h1 class="text-lg font-bold">Order Summary</h1>
-        //     <!-- items (#) -->
-        //     <!-- Shipping & Handling -->
-        //     <!-- Total before Tax -->
-        //     <!-- Estimated tax -->
-        //     <!-- Order Total -->
-        // `;
-    }
+    
     addItem(product){
         this.cartItems.push(product);
         console.log(this.cartItems);
