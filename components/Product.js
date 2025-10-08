@@ -10,7 +10,7 @@ class Product {
         const product = document.createElement('div');
         product.classList.add('w-70', 'shadow', 'shadow-gray-500', 'rounded', 'p-2');
         product.innerHTML = `
-        <img src="${this.image}" class="w-fit">
+        <img src="${this.image}" class="w-65 h-45">
         <h2>${this.name}</h2>
         <p>${this.review}</p>
         <strong>$${this.price}</strong>
@@ -25,6 +25,7 @@ class Product {
         
         addToCartBtn.addEventListener('click', async () => {
             this.quantity = product.querySelector('#quantity').value;
+            this.price = Math.round(this.price * 100 * this.quantity) / 100;
             console.log(`Added ${this.quantity} of ${this.name} to cart`);
             // Dynamically import the cart singleton to avoid circular import issues
             const { default: cart } = await import('./Cart');
